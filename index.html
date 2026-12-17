@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HUSS Dab Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#121419">
+<meta name="description" content="Dab in front of your phone camera and it goes HUSS.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HUSS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { color-scheme: dark; --gold: #ffc83c; --mint: #41ffb9; --bg: #121419; --ink: #faf7f5; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  /* Kept in the page (iOS stops decoding hidden videos) but invisible. */
+  #video { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+  #menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); text-align: center;
+    background: radial-gradient(circle at 50% 30%, #23283a, var(--bg) 70%); }
+  h1 { margin: 0; font-size: clamp(56px, 22vw, 120px); font-weight: 900; letter-spacing: 2px; color: var(--gold);
+    transform: rotate(-4deg); text-shadow: 0 6px 0 #000, 0 0 40px rgba(255, 200, 60, .35); }
+  p { margin: 0; max-width: 28em; line-height: 1.45; color: #c9ccd6; }
+  ul { margin: 0; padding: 0; list-style: none; max-width: 28em; text-align: left; color: #c9ccd6; line-height: 1.45; }
+  li { padding-left: 1.4em; position: relative; margin: 6px 0; }
+  li::before { content: "•"; position: absolute; left: .3em; color: var(--mint); }
+  button { font: inherit; border: 0; cursor: pointer; }
+  #start { padding: 16px 44px; font-size: 22px; font-weight: 800; letter-spacing: 1px; border-radius: 999px;
+    background: var(--gold); color: #121419; box-shadow: 0 6px 0 #b8861b; }
+  #start:active { transform: translateY(3px); box-shadow: 0 3px 0 #b8861b; }
+  #start:disabled { opacity: .6; }
+  #status { min-height: 1.4em; color: var(--mint); font-size: 15px; max-width: 28em; }
+  #status.error { color: #ff7a6e; }
+  #controls { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex; gap: 10px; }
+  #controls button { padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    background: rgba(18, 20, 25, .8); color: var(--ink); border: 1px solid rgba(255, 255, 255, .25); }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<video id="video" playsinline muted autoplay></video>
+
+<main id="menu">
+  <h1>HUSS</h1>
+  <p>Dab in front of your phone and it goes HUSS. The camera and the pose tracking run on your phone, and nothing is uploaded.</p>
+  <ul>
+    <li>Prop the phone up and step back until your head, shoulders and both arms are in view.</li>
+    <li>Landscape gives your arms more room.</li>
+    <li>Turn the sound up. On iPhone, keep the silent switch off if you hear nothing.</li>
+  </ul>
+  <button id="start">START</button>
+  <div id="status" role="status"></div>
+</main>
+
+<div id="controls" hidden>
+  <button id="flip">Flip camera</button>
+  <button id="stop">Stop</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
